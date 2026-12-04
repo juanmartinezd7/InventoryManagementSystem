@@ -4,24 +4,97 @@
     ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">@Model.ApplicationName</h1>
-
-    <p class="lead">@Model.WelcomeMessage</p>
-
-    <hr />
-
-    <p>
-        <strong>Server Date and Time:</strong>
-        @Model.CurrentDateTime.ToString("MMMM dd, yyyy hh:mm:ss tt")
-    </p>
-
-    <p>
-        <strong>Total Active Products:</strong>
-        @Model.ProductCount
-    </p>
+<!-- Dashboard heading -->
+<div class="mb-4">
+    <h1 class="display-5 fw-bold">Inventory Dashboard</h1>
+    <p class="lead text-muted">@Model.WelcomeMessage</p>
 </div>
+<!-- Inventory metrics -->
+<div class="row g-3 mb-4">
+    <!-- Active products -->
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title text-muted">
+                    Active Products
+                </h5>
+                <p class="display-6 fw-bold text-primary mb-0">
+                    @Model.ProductCount
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- Low-stock products -->
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title text-muted">
+                    Low-Stock Products
+                </h5>
+                <p class="display-6 fw-bold text-danger mb-0">
+                    @Model.LowStockCount
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- Total units in stock -->
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title text-muted">
+                    Total Units in Stock
+                </h5>
+                <p class="display-6 fw-bold text-success mb-0">
+                    @Model.TotalUnits
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- Total inventory value -->
+    <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title text-muted">
+                    Total Inventory Value
+                </h5>
+                <p class="fs-3 fw-bold mb-0">
+                    @Model.TotalInventoryValue.ToString("C2")
+                </p>
+            </div>
+        </div>
+    </div>
 
+</div>
+<!-- Quick actions -->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <h2 class="h4 fw-bold">Quick Actions</h2>
+
+        <p class="text-muted">
+            Access frequently used inventory features.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-page="/Inventory" class="btn btn-primary">
+                View Inventory
+            </a>
+
+            <a asp-page="/AddProduct" class="btn btn-success">
+                Add Product
+            </a>
+
+            <a asp-page="/LowStock" class="btn btn-warning">
+                View Low Stock
+            </a>
+        </div>
+    </div>
+</div>
+<hr />
+<!-- Dynamic server timestamp -->
+<p class="text-muted">
+    <strong>Server Date and Time:</strong>
+    @Model.CurrentDateTime.ToString("MMMM dd, yyyy hh:mm:ss tt")
+</p>
 
 
 
