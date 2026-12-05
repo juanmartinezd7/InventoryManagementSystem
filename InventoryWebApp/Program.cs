@@ -5,8 +5,7 @@ builder.Services.AddRazorPages();
 
 var app = builder.Build();
 
-
-// Locate the existing SQLite database in the parent directory.
+// Locate the shared SQLite database in the parent directory.
 string databasePath = Path.GetFullPath(
     Path.Combine(
         app.Environment.ContentRootPath,
@@ -15,27 +14,23 @@ string databasePath = Path.GetFullPath(
     )
 );
 
-// Verify that the existing database file is available.
-if (!File.Exists(databasePath))
-{
-    throw new FileNotFoundException(
-        "Inventory database was not found.",
-        databasePath
-    );
-}
-
-// Configure SQLite to allow reading and writing inventory data.
+// Configure SQLite to allow reading, writing,
+// and creating the inventory database.
 DatabaseManager.ConfigureDatabase(databasePath, readOnly: false);
 
-// Display the database location in the terminal.
-app.Logger.LogInformation("Inventory database: {DatabasePath}", databasePath);
+// Initialize the database and create any missing tables.
+DatabaseManager.InitializeDatabase();
 
+// Display the database location in the terminal.
+app.Logger.LogInformation(
+    "Inventory database: {DatabasePath}",
+    databasePath
+);
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -46,6 +41,7 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapStaticAssets();
+
 app.MapRazorPages()
    .WithStaticAssets();
 
